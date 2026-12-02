@@ -1,0 +1,138 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Ruang Ujian SAS Ganjil XI</title>
+<style>
+:root{--bg:#f4f6fb;--sf:#fff;--tx:#18202f;--mu:#667085;--bd:#dfe3ec;--ac:#2f5bea;--ok:#12805c;--no:#c0392b;--okb:#e2f5ee;--nob:#fdeceb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#10141d;--sf:#1a2030;--tx:#e8ecf5;--mu:#97a1b5;--bd:#2c3448;--ac:#7c9cff;--ok:#4fd1a1;--no:#ff8a7a;--okb:#15332b;--nob:#3a1f1d;color-scheme:dark}}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.w{max-width:760px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.5rem;margin:.2em 0}.mu{color:var(--mu);font-size:.92rem}
+.eb{font-size:.78rem;letter-spacing:.08em;color:var(--ac);font-weight:700}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:18px;margin:14px 0}
+.sub{cursor:pointer;display:block;width:100%;text-align:left;font:inherit;color:inherit;transition:.15s}
+.sub:hover{border-color:var(--ac);transform:translateY(-2px)}.sub b{font-size:1.15rem}
+.tag{display:inline-block;font-size:.78rem;padding:2px 9px;border-radius:99px;background:var(--bg);border:1px solid var(--bd);margin:6px 6px 0 0;color:var(--mu)}
+input[type=text],textarea{width:100%;font:inherit;padding:11px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx)}
+textarea{min-height:110px}
+.btn{font:inherit;font-weight:600;border:0;border-radius:10px;padding:11px 18px;background:var(--ac);color:#fff;cursor:pointer}
+.btn.g{background:transparent;color:var(--tx);border:1px solid var(--bd)}.btn:disabled{opacity:.4}
+.top{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:10px 0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tm{font-variant-numeric:tabular-nums;font-weight:700;padding:5px 12px;border-radius:99px;background:var(--sf);border:1px solid var(--bd)}
+.op{display:flex;gap:10px;align-items:flex-start;padding:11px 13px;border:1px solid var(--bd);border-radius:10px;margin:8px 0;cursor:pointer;background:var(--bg)}
+.op:hover{border-color:var(--ac)}.op.s{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 14%,var(--bg))}
+.op.ok{border-color:var(--ok);background:var(--okb)}.op.no{border-color:var(--no);background:var(--nob)}
+.l{font-weight:700;min-width:1.4em}
+.grid{display:flex;flex-wrap:wrap;gap:6px}.grid button{width:36px;height:36px;border-radius:8px;border:1px solid var(--bd);background:var(--sf);color:var(--tx);font:inherit;cursor:pointer}
+.grid .d{background:var(--ac);color:#fff;border-color:var(--ac)}.grid .c{outline:2px solid var(--tx)}.grid .ok{background:var(--ok);color:#fff}.grid .no{background:var(--no);color:#fff}
+table.m{display:inline-table;border-left:2px solid currentColor;border-right:2px solid currentColor;border-radius:4px;margin:0 4px;vertical-align:middle;border-spacing:8px 1px}
+.key{background:var(--okb);border-left:3px solid var(--ok);padding:10px 12px;border-radius:8px;margin-top:10px;font-size:.95rem}
+.sc{font-size:3rem;font-weight:800;color:var(--ac);margin:0}.nav{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+</style></head><body><div class="w" id="app"></div>
+<script>
+const $=id=>document.getElementById(id);
+const fm=s=>s.replace(/\[([^\[\]]*?;[^\[\]]*?)\]/g,(m,i)=>'<table class="m">'+i.split(';').map(r=>'<tr>'+r.trim().split(/\s+/).map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</table>');
+// format PG: [soal, benar, salah1, salah2, salah3]  |  Uraian: [soal, kunci]
+const DB={
+mtk:{name:'Matematika Tingkat Lanjut',cls:'Kelas XI · Fase F+',icon:'∑',min:90,
+sections:'Matriks · Polinomial · Trigonometri · Transformasi Geometri',
+pg:[
+['Diketahui matriks A = [2 −1 4; 3 5 0; −2 1 6]. Nilai a₁₁ + a₂₂ − a₃₃ adalah …','1','3','−1','13'],
+['Diketahui A = [1 2; 3 4], B = [0 −1; 2 5], dan C = [3 1; −2 0]. Hasil A + B − C adalah …','[−2 0; 7 9]','[2 0; 7 9]','[−2 2; 7 9]','[−2 0; 3 1]'],
+['Determinan matriks [2 1 3; 0 4 1; 1 2 5] adalah …','25','23','21','31'],
+['Diketahui A = [2 1; 1 1] dan B = [3 2; 1 4]. Jika AX = B + Aᵗ, maka det(X) = …','19','25','13','9'],
+['Diketahui SPLDV 2x + y = 7 dan x + 3y = 11. Dengan aturan Cramer, nilai Dx + Dy = …','25','15','20','30'],
+['Harga 3 buku dan 2 pulpen Rp19.000, sedangkan harga 2 buku dan 5 pulpen Rp21.000. Jika dinyatakan dalam persamaan matriks, determinan matriks koefisiennya adalah …','11','7','15','19'],
+['Diketahui A = [3 1; 5 2]. Hasil Aᵗ − A⁻¹ adalah …','[1 6; 6 −1]','[5 4; −4 5]','[1 4; 6 −1]','[1 6; −4 −1]'],
+['Bentuk aljabar berikut yang merupakan polinomial adalah …','3x³ − 2x + 5','x⁻² + 4x','√x + 2x²','2/x + x³'],
+['Derajat dan suku tetap dari f(x) = 5x² − 3x⁶ + 4x − 7 berturut-turut adalah …','6 dan −7','2 dan −7','6 dan 5','−3 dan 7'],
+['Diketahui f(x) = 2x³ − x + 4 dan g(x) = x² + 3x − 5. Jika h(x) = f(x) − g(x), nilai h(2) adalah …','13','18','5','23'],
+['Suku banyak f(x) dibagi (x − 1) bersisa 5 dan dibagi (x + 2) bersisa 11. Sisa pembagian f(x) oleh (x − 1)(x + 2) adalah …','−2x + 7','2x + 3','−2x − 7','2x − 7'],
+['Hasil bagi dan sisa dari (x³ − 4x² + 5x + 1) : (x − 2) berturut-turut adalah …','x² − 2x + 1 dan 3','x² − 2x + 1 dan 1','x² + 2x + 1 dan 3','x² − 2x − 1 dan −3'],
+['Diketahui f(x) = x⁴ + ax³ − 2x + 3. Jika f(−1) = 10, nilai a adalah …','−4','4','−2','2'],
+['Diketahui sin θ = −3/5 dengan θ di kuadran IV. Nilai csc θ adalah …','−5/3','5/3','−5/4','5/4'],
+['Nilai dari sin 210° + cos 300° + tan 225° adalah …','1','0','2','−1'],
+['Bentuk sederhana dari (sin x · cos x) / tan x adalah …','cos² x','sin² x','tan x','1'],
+['Pada segitiga ABC, ∠A = 30°, ∠B = 45°, dan BC = 10 cm. Panjang AC adalah …','10√2 cm','5√2 cm','10√3 cm','5√3 cm'],
+['Diketahui f(x) = tan 2x. Nilai f(π/6) adalah …','√3','1','⅓√3','−√3'],
+['Nilai maksimum grafik fungsi y = 3 sin 2x + 4 adalah …','7','3','4','10'],
+['Garis y = 2x − 3 ditranslasi oleh T = (2, 1). Persamaan bayangannya adalah …','y = 2x − 6','y = 2x − 2','y = 2x + 2','y = 2x − 4'],
+['Bayangan titik A hasil pencerminan terhadap garis y = −x adalah A′(3, −2). Koordinat titik A adalah …','(2, −3)','(−2, 3)','(3, −2)','(−3, 2)'],
+['Titik B(4, −1) dirotasi 270° berlawanan arah jarum jam terhadap pusat O(0,0). Bayangannya adalah …','(−1, −4)','(1, 4)','(−4, 1)','(1, −4)'],
+['Titik A(5, 3) didilatasi dengan pusat P(1, 2) dan faktor skala 3. Koordinat bayangan A′ adalah …','(13, 5)','(15, 9)','(12, 5)','(13, 7)'],
+['Titik A(3, 2) ditranslasi T = (−1, 4) dilanjutkan pencerminan terhadap sumbu-Y. Koordinat bayangan akhir A″ adalah …','(−2, 6)','(2, 6)','(−2, −6)','(−4, 6)'],
+['Sebuah logo berbentuk segitiga dengan titik sudut (0,0), (2,0), dan (0,3) (satuan cm) diperbesar dengan dilatasi pusat O(0,0) faktor skala 3. Jika biaya cetak Rp500 per cm², total biaya cetak logo setelah diperbesar adalah …','Rp13.500','Rp4.500','Rp1.500','Rp40.500']],
+ur:[
+['Diketahui P = [2 1; 0 3], Q = [1 −2; 4 0], dan R = [3 0; −1 2]. Tentukan hasil P + Q − R.','P + Q − R = [2+1−3  1−2−0; 0+4+1  3+0−2] = [0 −1; 5 1].'],
+['Tentukan nilai Dx + Dy dari sistem 3x + 2y = 12 dan x − y = 1 menggunakan aturan Cramer.','D = 3(−1) − 2(1) = −5; Dx = 12(−1) − 2(1) = −14; Dy = 3(1) − 12(1) = −9. Jadi Dx + Dy = −23.'],
+['Diketahui f(x) = x³ − 2x² + x − 5 dan g(x) = 2x² − 3x + 1. Jika h(x) = f(x) − g(x), tentukan h(3).','h(x) = x³ − 4x² + 4x − 6. h(3) = 27 − 36 + 12 − 6 = −3.'],
+['Pada segitiga ABC diketahui ∠A = 60°, ∠B = 45°, dan BC = 6√3 cm. Tentukan panjang AC.','AC/sin B = BC/sin A → AC = 6√3 · (½√2) / (½√3) = 6√2 cm.'],
+['Titik A(−2, 5) ditranslasi oleh T = (3, −1), kemudian dicerminkan terhadap sumbu-Y. Tentukan koordinat bayangan akhir A″.','Translasi: (−2+3, 5−1) = (1, 4). Refleksi sumbu-Y: (x, y) → (−x, y), sehingga A″ = (−1, 4).']]},
+pk:{name:'Prakarya dan Kewirausahaan',cls:'Kelas XI · Kurikulum Merdeka',icon:'🍲',min:90,
+sections:'Lauk pauk khas daerah · Kemasan · Analisis SWOT · Eco Enzyme · Promosi',
+pg:[
+['Ciri khas utama makanan Nusantara adalah …','Penggunaan beragam rempah dan bumbu','Tidak memakai bumbu','Selalu disajikan dingin','Seluruhnya berbahan impor'],
+['Hal yang perlu diperhatikan saat merencanakan produk olahan lauk pauk adalah …','Kebutuhan pasar, ketersediaan bahan, dan peralatan','Warna baju penjual','Jumlah pesaing saja','Harga bahan termahal'],
+['Perbedaan rendang dan gulai yang paling tepat adalah …','Rendang dimasak lama hingga kering, gulai berkuah santan','Rendang berkuah banyak, gulai kering','Keduanya tanpa santan','Gulai selalu digoreng'],
+['Lauk pauk adalah …','Makanan pendamping nasi','Minuman penyegar','Makanan penutup saja','Bahan kemasan'],
+['Teknik memasak rendang yang benar adalah …','Dimasak lama dengan api kecil hingga bumbu meresap','Direbus sebentar','Dikukus tanpa bumbu','Dibakar mentah'],
+['Berikut yang BUKAN bumbu khas rendang adalah …','Kecap manis','Lengkuas','Serai','Kunyit'],
+['Tahap pertama dalam berwirausaha adalah …','Menemukan ide usaha','Menjual produk','Membuat laporan laba','Menutup usaha'],
+['Strategi pengembangan produk lauk pauk yang tepat adalah …','Inovasi rasa, kemasan, dan promosi digital','Menurunkan kualitas bahan','Menghentikan promosi','Menyamakan produk dengan pesaing'],
+['Gudeg adalah makanan khas daerah …','Yogyakarta','Padang','Manado','Papua'],
+['Contoh kemasan alami adalah …','Daun pisang','Styrofoam','Plastik kresek','Aluminium foil'],
+['Usaha lauk pauk memiliki rasa khas dan bahan lokal yang murah. Hal ini termasuk unsur SWOT …','Strength (kekuatan)','Weakness (kelemahan)','Opportunity (peluang)','Threat (ancaman)'],
+['Modal usaha terbatas dan belum memiliki izin edar merupakan unsur SWOT …','Weakness (kelemahan)','Strength (kekuatan)','Opportunity (peluang)','Threat (ancaman)'],
+['Tren wisata kuliner yang terus meningkat merupakan …','Opportunity (peluang)','Weakness (kelemahan)','Strength (kekuatan)','Threat (ancaman)'],
+['Masakan Jawa Tengah umumnya bercita rasa …','Cenderung manis','Sangat pedas dan asam','Pahit','Asin saja'],
+['Promosi yang berkualitas harus …','Informatif, menarik, jujur, dan tepat sasaran','Berlebihan dan menipu','Tanpa informasi produk','Hanya menjelekkan pesaing'],
+['Bagian daging sapi yang cocok untuk rendang adalah …','Paha (has luar)','Tulang rusuk saja','Kulit','Lemak'],
+['Selain daun pisang, kemasan alami yang lazim digunakan adalah …','Daun jati','Plastik','Kaleng','Kertas karbon'],
+['Keunggulan kemasan alami adalah …','Ramah lingkungan dan mudah terurai','Tahan ratusan tahun','Sulit terurai','Mengandung zat kimia'],
+['Teknik pengolahan adalah …','Cara mengubah bahan mentah menjadi produk jadi','Cara menjual produk','Cara menyimpan uang','Cara menghitung pajak'],
+['Dalam mengembangkan produk, pelaku usaha perlu memperhatikan peraturan seperti …','Izin PIRT/BPOM dan label halal','Warna logo','Jumlah karyawan','Harga pesaing'],
+['Berikut yang termasuk produk nonpangan adalah …','Sabun pembersih dari eco enzyme','Rendang','Gudeg','Sambal terasi'],
+['Tujuan utama pengelolaan sampah adalah …','Mengurangi dampak lingkungan dan menambah nilai guna','Memperbanyak sampah','Membakar semua sampah','Membuang sampah ke sungai'],
+['Sayur yang cocok sebagai bahan eco enzyme adalah …','Kulit buah dan sisa sayur segar','Sayur busuk berjamur','Sampah plastik','Sisa makanan berminyak'],
+['Eco enzyme dikatakan berhasil apabila …','Beraroma asam segar dan berwarna cokelat','Berbau busuk','Berulat','Berwarna hitam pekat berjamur'],
+['Lama fermentasi eco enzyme adalah …','3 bulan','3 hari','1 minggu','1 tahun'],
+['Salah satu manfaat eco enzyme adalah …','Pembersih lantai dan pupuk cair','Bahan bakar kendaraan','Pengganti air minum','Pewarna makanan'],
+['Fungsi gula (gula merah/molase) pada pembuatan eco enzyme adalah …','Sumber makanan mikroorganisme fermentasi','Pengawet pewarna','Penambah rasa','Pengusir semut'],
+['Eco enzyme berbau busuk setelah fermentasi. Langkah perbaikan yang tepat adalah …','Menambah gula dan sisa buah segar, lalu menutup rapat','Membuang dan tidak mencoba lagi','Menambah plastik','Membuka tutup wadah setiap hari'],
+['Bahan yang tidak boleh dipakai dalam pembuatan eco enzyme adalah …','Sampah anorganik seperti plastik','Kulit jeruk','Kulit nanas','Sisa sayur segar'],
+['Sampah yang mudah terurai dan berasal dari makhluk hidup disebut sampah …','Organik','Anorganik','B3','Logam'],
+['Sambal matah berasal dari daerah …','Bali','Sumatera Barat','Jawa Timur','Maluku'],
+['Bahan utama bumbu dasar merah adalah …','Cabai merah, bawang merah, bawang putih','Kunyit dan jahe','Kemiri dan merica saja','Garam dan gula'],
+['Papeda adalah makanan khas Papua yang terbuat dari …','Sagu','Beras','Jagung','Singkong'],
+['Ide usaha yang baik sebaiknya …','Berdasarkan peluang dan kebutuhan pasar sekitar','Meniru tanpa analisis','Tanpa perencanaan','Mengabaikan konsumen'],
+['Sayur khas Jawa yang berkuah santan adalah …','Sayur lodeh','Gado-gado','Pecel','Karedok'],
+['Perbandingan gula : sisa organik : air pada eco enzyme adalah …','1 : 3 : 10','3 : 1 : 10','10 : 3 : 1','1 : 1 : 1'],
+['Tujuan utama promosi adalah …','Memperkenalkan produk dan menarik minat konsumen','Menaikkan harga bahan','Mengurangi pembeli','Menyembunyikan produk'],
+['Unsur yang wajib ada pada label kemasan adalah …','Nama produk, komposisi, berat bersih, dan tanggal kedaluwarsa','Foto pemilik','Alamat tetangga','Nomor sepatu'],
+['Contoh kemasan tradisional adalah …','Besek bambu','Botol kaca modern','Plastik vakum','Kaleng'],
+['Media pemasaran yang efektif di era digital adalah …','Media sosial dan marketplace','Surat kabar tahun lama','Papan tulis kelas','Radio rusak']],
+ur:[
+['Sebutkan tiga bagian daging sapi beserta contoh olahannya!','Contoh: paha/has luar → rendang; iga → sup iga/konro; sengkel → soto/bakso. (jawaban sesuai bagian dan olahan yang benar)'],
+['Biaya produksi 50 porsi rendang Rp1.500.000. Hitung biaya per porsi dan harga jual per porsi jika menginginkan keuntungan 30%.','Biaya per porsi = 1.500.000 : 50 = Rp30.000. Keuntungan 30% = Rp9.000. Harga jual = Rp39.000 per porsi.'],
+['Sebutkan dua lauk pauk khas Jawa Barat beserta cirinya!','Contoh: pepes ikan (dibungkus daun pisang, dikukus/dibakar, berbumbu kemangi); sate maranggi (daging sapi/kambing dibumbu ketumbar dan kecap, dibakar).'],
+['Buatlah analisis SWOT sederhana untuk usaha lauk pauk khas daerah rumahan!','S: rasa khas, bahan lokal. W: modal terbatas, belum punya izin. O: tren kuliner, pasar online. T: pesaing banyak, harga bahan naik. (jawaban lain yang logis diterima)'],
+['Jelaskan tiga manfaat eco enzyme!','Pembersih rumah tangga, pupuk cair tanaman, pengusir hama/pengurang bau, dan mengurangi sampah organik.']]}};
+DB.mtk.ex=['a₁₁ = 2, a₂₂ = 5, a₃₃ = 6 → 2 + 5 − 6 = 1.','Operasikan elemen seletak. Baris 1: 1+0−3 = −2 dan 2−1−1 = 0. Baris 2: 3+2+2 = 7 dan 4+5−0 = 9.','Sarrus: (2·4·5 + 1·1·1 + 3·0·2) − (3·4·1 + 2·1·2 + 1·0·5) = 41 − 16 = 25.','Aᵗ = A, sehingga B + Aᵗ = [5 3; 2 5] dengan determinan 25 − 6 = 19. Karena det A = 1, maka det X = 19/1 = 19.','x = 2 dan y = 3. D = 6 − 1 = 5, Dx = 7·3 − 1·11 = 10, Dy = 2·11 − 7·1 = 15. Dx + Dy = 25.','Matriks koefisien [3 2; 2 5], determinannya 3·5 − 2·2 = 11.','A⁻¹ = [2 −1; −5 3] dan Aᵗ = [3 5; 1 2]. Maka Aᵗ − A⁻¹ = [1 6; 6 −1].','Polinomial hanya memuat pangkat bilangan cacah. x⁻², √x (pangkat ½), dan 2/x (pangkat −1) bukan polinomial.','Derajat = pangkat tertinggi = 6 (dari −3x⁶). Suku tetap (tanpa variabel) = −7.','h(2) = f(2) − g(2) = (16 − 2 + 4) − (4 + 6 − 5) = 18 − 5 = 13.','Misal sisa = ax + b. f(1) = a + b = 5 dan f(−2) = −2a + b = 11. Eliminasi: a = −2, b = 7.','Pembagian Horner dengan k = 2: koefisien 1, −2, 1, sisa 3. Hasil bagi x² − 2x + 1.','f(−1) = 1 − a + 2 + 3 = 6 − a = 10, maka a = −4.','Kuadran IV: sin negatif. Karena sin θ = −3/5, csc θ = 1/sin θ = −5/3.','sin 210° = −½, cos 300° = ½, tan 225° = 1. Jumlahnya 1.','tan x = sin x / cos x, sehingga (sin x · cos x) / (sin x / cos x) = cos² x.','Aturan sinus: AC / sin B = BC / sin A. AC = 10 · sin 45° / sin 30° = 10 · (½√2) / ½ = 10√2 cm.','f(π/6) = tan(2 · π/6) = tan(π/3) = √3.','Nilai maksimum sin = 1, sehingga maksimum y = 3·1 + 4 = 7.','Dari x′ = x + 2 dan y′ = y + 1 diperoleh x = x′ − 2 dan y = y′ − 1. Substitusi: y′ − 1 = 2(x′ − 2) − 3, sehingga y′ = 2x′ − 6.','Refleksi y = −x: (x, y) → (−y, −x). Maka −y = 3 dan −x = −2, sehingga A(2, −3).','Rotasi 270°: (x, y) → (y, −x). B(4, −1) → (−1, −4).','Dilatasi pusat (a, b): x′ = k(x − a) + a = 3(5 − 1) + 1 = 13 dan y′ = 3(3 − 2) + 2 = 5.','Translasi: (3 − 1, 2 + 4) = (2, 6). Refleksi sumbu-Y: (x, y) → (−x, y), sehingga A″ = (−2, 6).','Luas awal = ½·2·3 = 3 cm². Luas setelah dilatasi = k² × 3 = 27 cm². Biaya = 27 × 500 = Rp13.500.'];
+DB.pk.ex=['Makanan Nusantara kaya rempah yang membentuk cita rasa khasnya.','Perencanaan perlu analisis kebutuhan pasar, ketersediaan bahan, dan peralatan agar usaha layak.','Rendang dimasak lama sampai santan menyusut dan kering, sedangkan gulai tetap berkuah.','Lauk pauk adalah makanan pendamping nasi, seperti ikan, daging, tahu, dan tempe.','Rendang dimasak lama dengan api kecil agar bumbu meresap dan daging empuk.','Rendang khas Padang tidak memakai kecap. Bumbunya lengkuas, serai, kunyit, cabai, dan santan.','Berwirausaha diawali dengan menemukan ide usaha, baru direncanakan dan dijalankan.','Pengembangan produk dilakukan lewat inovasi rasa, kemasan, dan promosi digital.','Gudeg (nangka muda dimasak santan) adalah ikon kuliner Yogyakarta.','Daun pisang berasal dari alam dan mudah terurai, sedangkan pilihan lain bahan sintetis.','Kekuatan adalah faktor internal yang positif, seperti rasa khas dan bahan murah.','Modal terbatas dan izin belum ada adalah faktor internal negatif, yaitu kelemahan.','Peluang adalah faktor eksternal yang menguntungkan, seperti tren kuliner yang naik.','Masakan Jawa Tengah dan sekitarnya cenderung bercita rasa manis.','Promosi berkualitas harus jujur, informatif, menarik, dan sesuai target pasar.','Paha (has luar) berserat padat sehingga cocok dimasak lama seperti rendang.','Daun jati lazim dipakai membungkus nasi dan lauk, bersifat alami dan mudah terurai.','Kemasan alami berasal dari alam sehingga mudah terurai dan ramah lingkungan.','Teknik pengolahan adalah cara mengubah bahan mentah menjadi produk jadi.','Produk perlu izin PIRT/BPOM dan sertifikasi halal agar aman dan legal diedarkan.','Sabun dari eco enzyme bukan pangan, sedangkan rendang, gudeg, dan sambal adalah pangan.','Pengelolaan sampah bertujuan mengurangi pencemaran sekaligus memberi nilai guna.','Gunakan sisa organik segar. Bahan busuk, berjamur, atau berminyak menggagalkan fermentasi.','Eco enzyme yang baik beraroma asam segar dan berwarna cokelat. Bau busuk atau berulat berarti gagal.','Fermentasi eco enzyme berlangsung 3 bulan dalam wadah tertutup.','Eco enzyme dimanfaatkan sebagai pembersih, pupuk cair, dan pengusir hama.','Gula menjadi makanan mikroorganisme sehingga fermentasi dapat berjalan.','Tambahkan gula dan sisa buah segar untuk memperbaiki fermentasi, lalu tutup rapat.','Plastik adalah sampah anorganik, tidak bisa difermentasi, dan merusak hasil eco enzyme.','Sampah organik berasal dari makhluk hidup dan mudah terurai.','Sambal matah (irisan bawang, serai, cabai mentah) berasal dari Bali.','Bumbu dasar merah berbahan cabai merah, bawang merah, dan bawang putih.','Papeda adalah bubur sagu khas Papua, biasa disantap dengan ikan kuah kuning.','Ide usaha yang baik lahir dari peluang dan kebutuhan pasar di sekitar.','Lodeh adalah sayur berkuah santan khas Jawa. Gado-gado, pecel, dan karedok memakai bumbu kacang.','Rasio 1 : 3 : 10 berarti 1 bagian gula, 3 bagian sisa organik, 10 bagian air.','Promosi bertujuan memperkenalkan produk dan menarik minat beli konsumen.','Label memuat nama produk, komposisi, berat bersih, tanggal kedaluwarsa, dan produsen.','Besek bambu adalah kemasan tradisional yang alami dan ramah lingkungan.','Media sosial dan marketplace menjangkau banyak calon pembeli dengan biaya rendah.'];
+function expl(i){const q=S.qs[i],ok=q.o[S.a[i]]?.c,L='ABCD'[q.o.findIndex(o=>o.c)];return `<div class="key" style="${ok?'':'background:var(--nob);border-color:var(--no)'}"><b>${S.a[i]==null?'Tidak dijawab. ':ok?'✅ Benar! ':'❌ Kurang tepat. '}Jawaban yang benar: ${L}.</b><br>${fm(S.d.ex[i]||'')}</div>`}
+let S={};
+function home(){clearInterval(S.t);$('app').innerHTML=`<div class="eb">🔵 RUANG UJIAN · SAS GANJIL 2026/2027</div><h1>Pilih Mata Pelajaran</h1><p class="mu">Soal disusun mengikuti indikator kisi-kisi SAS Kelas XI. Pilih salah satu materi untuk memulai.</p>`+Object.entries(DB).map(([k,d])=>`<button class="card sub" onclick="intro('${k}')"><span style="font-size:2rem">${d.icon}</span><br><b>${d.name}</b><div class="mu">${d.cls}</div><span class="tag">${d.pg.length} Pilihan Ganda</span><span class="tag">${d.ur.length} Uraian</span><span class="tag">${d.min} menit</span><div class="mu" style="margin-top:8px">${d.sections}</div></button>`).join('')}
+function intro(k){const d=DB[k];S={k,d};$('app').innerHTML=`<button class="btn g" onclick="home()">← Kembali</button><h1>${d.name}</h1><p class="mu">${d.cls} · ${d.pg.length} PG + ${d.ur.length} uraian · ${d.min} menit</p><div class="card"><label class="mu">Nama peserta</label><input type="text" id="nm" placeholder="Tulis namamu"><p class="mu">PG dinilai otomatis. Uraian dijawab lalu dicocokkan dengan kunci saat selesai (tidak masuk skor otomatis).</p><button class="btn" onclick="start('u')">Mode Ujian</button> <button class="btn g" onclick="start('p')">Mode Latihan</button><p class="mu">Mode Latihan: tanpa timer, setiap jawaban langsung dibahas benar atau salahnya.</p></div>`}
+function start(m){const d=S.d;S.nm=$('nm').value.trim()||'Peserta';S.qs=d.pg.map(q=>{const o=q.slice(1).map((t,i)=>({t,c:!i}));for(let i=o.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[o[i],o[j]]=[o[j],o[i]]}return{q:q[0],o}});S.a=[];S.u=d.ur.map(()=>'');S.i=0;S.mode=m;S.rev=[];S.end=m=='p'?Infinity:Date.now()+d.min*60000;S.done=false;if(m!='p')S.t=setInterval(tick,1000);draw()}
+function tick(){const r=Math.max(0,S.end-Date.now());const e=$('tm');if(e)e.textContent=String(r/60000|0).padStart(2,'0')+':'+String((r/1000|0)%60).padStart(2,'0');if(!r)finish()}
+const N=()=>S.qs.length+S.u.length;
+function draw(){const n=S.qs.length,i=S.i,pg=i<n;let h=`<div class="top"><div><div class="eb">${S.d.name.toUpperCase()}</div><span class="mu">${S.nm}</span></div>${S.done?'<button class="btn g" onclick="home()">Beranda</button>':S.mode=='p'?'<span class="tm">Mode Latihan</span>':'<span class="tm" id="tm">--:--</span>'}</div><div class="grid">`;
+for(let j=0;j<N();j++){let c='';if((S.done||S.mode=='p')&&j<n&&S.a[j]!=null)c=S.qs[j].o[S.a[j]]?.c?'ok':'no';else if(S.done&&j<n)c='no';else if(j<n&&S.a[j]!=null||j>=n&&S.u[j-n])c='d';h+=`<button class="${c} ${j==i?'c':''}" onclick="S.i=${j};draw()">${j+1}</button>`}
+h+='</div><div class="card">';
+if(pg){const q=S.qs[i],rv=S.done||(S.mode=='p'&&S.a[i]!=null);h+=`<div class="mu">Pilihan Ganda ${i+1}/${n}</div><p>${fm(q.q)}</p>`+q.o.map((o,k)=>{let c=S.a[i]===k?'s':'';if(rv)c=o.c?'ok':(S.a[i]===k?'no':'');return`<div class="op ${c}" onclick="pick(${k})"><span class="l">${'ABCD'[k]}.</span><span>${fm(o.t)}</span></div>`}).join('')+(rv?expl(i):'')}
+else{const k=i-n;h+=`<div class="mu">Uraian ${k+1}/${S.u.length}</div><p>${fm(S.d.ur[k][0])}</p><textarea ${S.done?'disabled':''} oninput="S.u[${k}]=this.value" placeholder="Tulis jawaban dan langkah penyelesaianmu…">${S.u[k]}</textarea>`+(S.done||S.rev[k]?`<div class="key"><b>Kunci/pedoman:</b> ${fm(S.d.ur[k][1])}</div>`:(S.mode=='p'?`<button class="btn g" style="margin-top:10px" onclick="S.rev[${k}]=1;draw()">Lihat kunci</button>`:''))}
+h+=`</div><div class="nav"><button class="btn g" ${i?'':'disabled'} onclick="S.i--;draw()">← Sebelumnya</button>`+(i<N()-1?`<button class="btn" onclick="S.i++;draw()">Berikutnya →</button>`:(S.done?'<span></span>':'<button class="btn" onclick="confirmEnd()">Selesai</button>'))+'</div>';
+$('app').innerHTML=h;if(!S.done)tick()}
+function pick(k){if(S.done||(S.mode=='p'&&S.a[S.i]!=null))return;S.a[S.i]=k;draw()}
+function confirmEnd(){const b=S.qs.filter((_,i)=>S.a[i]==null).length;if(confirm(b?`Masih ada ${b} soal PG belum dijawab. Akhiri ujian?`:'Akhiri ujian dan lihat hasil?'))finish()}
+function finish(){if(S.done)return;clearInterval(S.t);S.done=true;const n=S.qs.length,ok=S.qs.filter((q,i)=>q.o[S.a[i]]?.c).length;const sk=Math.round(ok/n*100);
+$('app').innerHTML=`<div class="top"><div class="eb">HASIL UJIAN</div></div><div class="card"><div class="mu">${S.nm} · ${S.d.name}</div><p class="sc">${sk}</p><div>Skor Pilihan Ganda (0–100)</div><p class="mu">Benar ${ok} · Salah ${n-ok-S.qs.filter((_,i)=>S.a[i]==null).length} · Kosong ${S.qs.filter((_,i)=>S.a[i]==null).length}. Uraian: bandingkan jawabanmu dengan kunci pada pembahasan di bawah.</p><button class="btn" onclick="S.i=0;draw()">Lihat Pembahasan</button> <button class="btn g" onclick="home()">Beranda</button></div>`}
+home();
+</script></body></html>
